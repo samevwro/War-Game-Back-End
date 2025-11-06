@@ -6,35 +6,44 @@ import java.util.List;
 public class Player {
 
 	private List<Card> playersHand = new ArrayList<Card>();
-	private List<Card> currentCard = new ArrayList<Card>();
+	private String playerName = "";
+	private int score = 0;
 	
 	//Need to pass Deck.retriveHand() method into to populate hand
+	public Player(String name) {
+		this.playerName = name;
+	}
+	
+	public String playerName() {
+		return playerName;
+	}
+	
 	public void getHand(List<Card> hand) {
 		playersHand.addAll(hand);
 	}
 	
-	public void clearHand() {
-		currentCard.clear();
+	public void WonThisRound() {
+		score += 1;
 	}
 	
-	public List<Card> getNextCard() {
-		currentCard.add(playersHand.get(0));
+	public Card flipNextCard() {
+		return playersHand.get(0);
+	}
+	
+	public void removeFlipedCard() {
 		playersHand.remove(0);
-		return currentCard;
 	}
 	
 	public int cardsInHand() {
 		return playersHand.size();
 	}
 	
-	public void addCards(List<Card> hand) {
-		playersHand.addAll(hand);
+	public int playerScore() {
+		return score;
 	}
 	
-	public Card getCurrentCard(int index){
-		return currentCard.get(index);
-	}
-	public List<Card> getHand(){
-		return playersHand;
+	public void describeHand(){
+		System.out.println(playerName);
+		System.out.println(playersHand);
 	}
 }
