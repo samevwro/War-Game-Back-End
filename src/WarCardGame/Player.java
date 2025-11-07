@@ -13,6 +13,10 @@ public class Player {
 	public Player(String name) {
 		this.playerName = name;
 	}
+	public void describe(){
+		System.out.println(playerName);
+		System.out.println(playersHand);
+	}
 	
 	public String playerName() {
 		return playerName;
@@ -38,10 +42,6 @@ public class Player {
 		return score;
 	}
 	
-	public void describe(){
-		System.out.println(playerName);
-		System.out.println(playersHand);
-	}
 	//Debugging method
 	public int cardsInHand() {
 		return playersHand.size();

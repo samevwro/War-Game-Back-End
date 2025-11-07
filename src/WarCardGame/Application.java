@@ -63,7 +63,7 @@ public class Application {
 				P2.removeFlipedCard();
 			}
 		}
-		//the winner if else for if either player wins or the game is a tie
+	//the winner if else for if either player wins or the game is a tie
 	if(P1.playerScore() > P2.playerScore()) {
 		System.out.println(P1.playerName() + " WINS!!");
 		System.out.println(P1.playerName() + "'s points: " + P1.playerScore() + " || " + P2.playerName() + "'s points: " + P2.playerScore());

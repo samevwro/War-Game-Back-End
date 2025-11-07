@@ -22,6 +22,7 @@ public class Card {
 	public String toString() {
 		return this.number + " of " + this.suit + ": Value " + this.value;
 	}
+	
 	public int getValue(Card currentCard) {
 		return currentCard.value;
 	}

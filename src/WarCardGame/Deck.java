@@ -39,7 +39,7 @@ public class Deck {
 		return tempHand;
 	}
 	
-	//bug testing method
+	//bug testing methods
 	public void deckSize() {
 		System.out.println(Deck.size());
 	}
