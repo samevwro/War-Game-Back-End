@@ -34,16 +34,16 @@ public class Player {
 		playersHand.remove(0);
 	}
 	
-	public int cardsInHand() {
-		return playersHand.size();
-	}
-	
 	public int playerScore() {
 		return score;
 	}
 	
-	public void describeHand(){
+	public void describe(){
 		System.out.println(playerName);
 		System.out.println(playersHand);
+	}
+	//Debugging method
+	public int cardsInHand() {
+		return playersHand.size();
 	}
 }

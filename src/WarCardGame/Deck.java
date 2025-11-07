@@ -12,12 +12,14 @@ public class Deck {
 	String[] suits = {"Spades", "Diamonds", "Hearts", "Clubs"};
 	String[] number = {"2", "3", "4", "5", "6", "7", "8", "9", "10", "Jack", "Queen", "King", "Ace"};
 	
+	//Using the arrays from above the constructor creates the deck
 	public Deck() {
 		for(int i = 0; i < suits.length; i++) {
 			for(int j = 0; j < number.length; j++) {
 				TempDeck.add(new Card(number[j], suits[i], (j + 2)));
 			}}}
 	
+	//The shuffle deck method
 	public void shuffleDeck() {
 		for(int i = 0; i < 52; i++) {
 			Random random = new Random(); 
@@ -26,6 +28,8 @@ public class Deck {
 			TempDeck.remove(randomIndex);
 		}}
 	
+	//To distribute half the deck to one of the players as well it removes the card from this array list
+	//to prevent duplicate card from being dealt 
 	public List<Card> drawHand(){
 		List<Card> tempHand = new ArrayList<Card>();
 		for(int i = 0; i < 26; i++) {
@@ -34,12 +38,11 @@ public class Deck {
 			}
 		return tempHand;
 	}
+	
+	//bug testing method
 	public void deckSize() {
 		System.out.println(Deck.size());
 	}
 	
-	public void clearDeck() {
-		Deck.clear();
-		TempDeck.clear();
-	}
+	
 }

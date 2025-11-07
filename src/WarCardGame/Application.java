@@ -18,35 +18,36 @@ public class Application {
 		System.out.println("Input player 2 name:");
 		Player P2 = new Player(s.nextLine());
 		s.close();
+		
 		//This method shuffles the deck 
 		deck1.shuffleDeck();
 		
-		//This then takes half the deck and gives it to the players hand
+		//This then takes half the deck and passes it to the players hand
 		P1.getHand(deck1.drawHand());
 		P2.getHand(deck1.drawHand());
 		
-		//The for loop where the game his 
+		//The for loop where the game is 
 		for(int i = 0; i < 26; i++) {
 			
 			if(P1.flipNextCard().value > P2.flipNextCard().value) {
+				P1.WonThisRound();
 				System.out.println(P1.playerName() + "'s card: " + P1.flipNextCard() + " || " + P2.playerName() + "'s card: " + P2.flipNextCard());
 				System.out.println(P1.playerName() + " wins this round!");
 				System.out.println();
 				System.out.println(P1.playerName() + "'s points: " + P1.playerScore() + " || " + P2.playerName() + "'s points: " + P2.playerScore());
 				System.out.println("----------------------End of Round------------------------");
 				System.out.println();
-				P1.WonThisRound();
 				P1.removeFlipedCard();
 				P2.removeFlipedCard();
 			}
 			else if(P1.flipNextCard().value < P2.flipNextCard().value) {
+				P2.WonThisRound();
 				System.out.println(P1.playerName() + "'s card: " + P1.flipNextCard() + " || " + P2.playerName() + "'s card: " + P2.flipNextCard());
 				System.out.println(P2.playerName() + " wins this round!");
 				System.out.println();
 				System.out.println(P1.playerName() + "'s points: " + P1.playerScore() + " || " + P2.playerName() + "'s points: " + P2.playerScore());
 				System.out.println("----------------------End of Round------------------------");
 				System.out.println();
-				P2.WonThisRound();
 				P1.removeFlipedCard();
 				P2.removeFlipedCard();
 			}
@@ -62,6 +63,7 @@ public class Application {
 				P2.removeFlipedCard();
 			}
 		}
+		//the winner if else for if either player wins or the game is a tie
 	if(P1.playerScore() > P2.playerScore()) {
 		System.out.println(P1.playerName() + " WINS!!");
 		System.out.println(P1.playerName() + "'s points: " + P1.playerScore() + " || " + P2.playerName() + "'s points: " + P2.playerScore());
@@ -74,6 +76,6 @@ public class Application {
 	else {
 		System.out.println("The game was a draw");
 		System.out.println(P1.playerName() + "'s points: " + P1.playerScore() + " || " + P2.playerName() + "'s points: " + P2.playerScore());
-		System.out.println("Turns tied: " + tiedTurns);
+		System.out.println("Tied rounds: " + tiedTurns);
 	}
 	}}
